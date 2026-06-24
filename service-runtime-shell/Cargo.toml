@@ -1,0 +1,4 @@
+[package]
+name    = "service-runtime-shell"
+version.workspace = true
+edition.workspace = true

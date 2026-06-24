@@ -1,0 +1,4 @@
+[package]
+name    = "messaging-reliability-boundary"
+version.workspace = true
+edition.workspace = true

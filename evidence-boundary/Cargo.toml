@@ -1,0 +1,4 @@
+[package]
+name    = "evidence-boundary"
+version.workspace = true
+edition.workspace = true

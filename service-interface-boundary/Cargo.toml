@@ -1,0 +1,4 @@
+[package]
+name    = "service-interface-boundary"
+version.workspace = true
+edition.workspace = true

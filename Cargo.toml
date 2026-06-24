@@ -1,0 +1,14 @@
+[workspace]
+members = [
+    "service-runtime-shell",
+    "service-interface-boundary",
+    "messaging-reliability-boundary",
+    "governance-control-boundary",
+    "evidence-boundary",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["goqihoo@gmail.com"]
