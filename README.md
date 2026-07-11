@@ -49,8 +49,8 @@ Add the workspace crates to a service:
 [dependencies]
 async-trait = "0.1"
 axum = "0.8"
-service-interface-boundary = { path = "../shared-libs/service-interface-boundary" }
-shared-libs-core = { path = "../shared-libs/shared-libs-core" }
+service-interface-boundary = { path = "../shared-libs/crates/service-interface-boundary" }
+shared-libs-core = { path = "../shared-libs/crates/shared-libs-core" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

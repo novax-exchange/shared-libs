@@ -1,10 +1,10 @@
 [workspace]
 members = [
-    "shared-libs-core",
-    "service-interface-boundary",
-    "messaging-reliability-boundary",
-    "governance-control-boundary",
-    "evidence-boundary",
+    "crates/shared-libs-core",
+    "crates/service-interface-boundary",
+    "crates/messaging-reliability-boundary",
+    "crates/governance-control-boundary",
+    "crates/evidence-boundary",
 ]
 resolver = "2"
 
