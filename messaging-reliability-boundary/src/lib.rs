@@ -1,17 +1,17 @@
 #[derive(Debug, Clone)]
 pub struct MessageEnvelope {
-    pub topic:     String,
+    pub topic: String,
     pub partition: i32,
-    pub offset:    i64,
-    pub key:       Vec<u8>,
-    pub payload:   Vec<u8>,
-    pub trace_id:  String,
+    pub offset: i64,
+    pub key: Vec<u8>,
+    pub payload: Vec<u8>,
+    pub trace_id: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PublishResult {
     Published { partition: i32, offset: i64 },
-    Failed    { reason: String },
+    Failed { reason: String },
 }
 
 #[derive(Debug)]
@@ -45,7 +45,10 @@ impl MessageConsumer for NoopConsumer {
 
 impl MessagePublisher for NoopPublisher {
     fn publish(&self, _topic: &str, _key: &[u8], _payload: &[u8]) -> PublishResult {
-        PublishResult::Published { partition: 0, offset: 0 }
+        PublishResult::Published {
+            partition: 0,
+            offset: 0,
+        }
     }
 }
 
@@ -75,8 +78,12 @@ mod tests {
     #[test]
     fn message_envelope_fields_accessible() {
         let e = MessageEnvelope {
-            topic: "test".into(), partition: 0, offset: 42,
-            key: b"k".to_vec(), payload: b"v".to_vec(), trace_id: "t".into(),
+            topic: "test".into(),
+            partition: 0,
+            offset: 42,
+            key: b"k".to_vec(),
+            payload: b"v".to_vec(),
+            trace_id: "t".into(),
         };
         assert_eq!(e.offset, 42);
         assert_eq!(e.payload, b"v");

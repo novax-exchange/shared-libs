@@ -10,15 +10,15 @@ pub enum EvidenceType {
 
 #[derive(Debug, Clone)]
 pub struct EvidenceRecord {
-    pub evidence_id:   String,
-    pub subsystem:     String,
+    pub evidence_id: String,
+    pub subsystem: String,
     pub evidence_type: EvidenceType,
-    pub actor:         String,
-    pub subject:       String,
-    pub command_id:    String,
-    pub reason:        String,
-    pub trace_id:      String,
-    pub result:        String,
+    pub actor: String,
+    pub subject: String,
+    pub command_id: String,
+    pub reason: String,
+    pub trace_id: String,
+    pub result: String,
 }
 
 pub trait EvidenceBoundary: Send + Sync {
@@ -41,15 +41,15 @@ mod tests {
     fn noop_evidence_emit_succeeds() {
         let e = NoopEvidence;
         let record = EvidenceRecord {
-            evidence_id:   "ev-001".into(),
-            subsystem:     "trading-event-journal".into(),
+            evidence_id: "ev-001".into(),
+            subsystem: "trading-event-journal".into(),
             evidence_type: EvidenceType::AppendDecision,
-            actor:         "order-service".into(),
-            subject:       "input-log".into(),
-            command_id:    "cmd-123".into(),
-            reason:        "accepted".into(),
-            trace_id:      "t-001".into(),
-            result:        "Accepted(seq=42)".into(),
+            actor: "order-service".into(),
+            subject: "input-log".into(),
+            command_id: "cmd-123".into(),
+            reason: "accepted".into(),
+            trace_id: "t-001".into(),
+            result: "Accepted(seq=42)".into(),
         };
         assert!(e.emit(record).is_ok());
     }

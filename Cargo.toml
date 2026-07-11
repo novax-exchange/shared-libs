@@ -1,6 +1,6 @@
 [workspace]
 members = [
-    "service-runtime-shell",
+    "shared-libs-core",
     "service-interface-boundary",
     "messaging-reliability-boundary",
     "governance-control-boundary",

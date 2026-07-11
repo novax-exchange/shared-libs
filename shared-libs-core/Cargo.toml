@@ -1,0 +1,4 @@
+[package]
+name    = "shared-libs-core"
+version.workspace = true
+edition.workspace = true

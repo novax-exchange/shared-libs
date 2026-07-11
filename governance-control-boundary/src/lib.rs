@@ -1,14 +1,14 @@
 #[derive(Debug, Clone, Default)]
 pub struct ControlState {
-    pub write_suspended:    bool,
-    pub epoch:              u64,
+    pub write_suspended: bool,
+    pub epoch: u64,
     pub retention_hold_seq: Option<u64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GovernanceDecision {
     Allow,
-    Reject    { reason: String },
+    Reject { reason: String },
     Hold,
     FailClosed { reason: String },
 }
@@ -28,7 +28,11 @@ impl GovernanceBoundary for AlwaysAllow {
     }
 
     fn control_state(&self) -> ControlState {
-        ControlState { write_suspended: false, epoch: self.epoch, retention_hold_seq: None }
+        ControlState {
+            write_suspended: false,
+            epoch: self.epoch,
+            retention_hold_seq: None,
+        }
     }
 }
 
@@ -53,7 +57,9 @@ mod tests {
 
     #[test]
     fn reject_carries_reason() {
-        let d = GovernanceDecision::Reject { reason: "compliance hold".into() };
+        let d = GovernanceDecision::Reject {
+            reason: "compliance hold".into(),
+        };
         assert!(matches!(d, GovernanceDecision::Reject { .. }));
     }
 }
